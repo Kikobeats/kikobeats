@@ -11,7 +11,7 @@ export const PROFILE = {
   previously: 'Vercel, IBM Research, Audiense, Rakuten',
   gaming: [
     ['Playing', 'Claude'],
-    ['Played', 'Counter Strike, Apex Legends, PUBG'],
+    ['Played', 'Counter Strike, Apex Legends, PUBG, World of Warcraft'],
     ['Favorite', 'FFVII, Dark Souls']
   ],
   contact: [
@@ -32,8 +32,8 @@ export const buildInfoLines = ({ github, site }, now, profile = PROFILE) => [
   fieldLine('Uptime', uptime(profile.birthDate, now)),
   ...fields(profile.system),
   blankLine(),
-  fieldLine('Work.Running', profile.services.map(host => withRequests(host, site.requests)).join(', ')),
-  fieldLine('Work.Previously', profile.previously),
+  fieldLine('Running', profile.services.map(host => withRequests(host, site.requests)).join(', ')),
+  fieldLine('Previously', profile.previously),
   blankLine(),
   sectionLine('Gaming'),
   ...fields(profile.gaming),
