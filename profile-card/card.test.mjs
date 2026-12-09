@@ -159,7 +159,7 @@ test('the card has no languages or founded lines', () => {
 
 test('the running line still fits when request counts reach billions', () => {
   const site = { ...STATS.site, requests: { 'microlink.io': '9.9B', 'unavatar.io': '9.9B' } }
-  const line = buildInfoLines({ ...STATS, site }, utc(2026, 11, 10)).find(line => line[1]?.text === 'Work.Running: ')
+  const line = buildInfoLines({ ...STATS, site }, utc(2026, 11, 10)).find(line => line[1]?.text === 'Running: ')
   assert.equal(lineLength(line), INFO_WIDTH)
   assert.ok(line[2].text.length >= 2)
 })
@@ -175,7 +175,7 @@ test('gaming is its own section before contact', () => {
   const heading = text.findIndex(line => line.startsWith('- Gaming '))
   assert.ok(heading > 0)
   assert.match(text[heading + 1], /^\. Playing: \.+ Claude$/)
-  assert.match(text[heading + 2], /^\. Played: \.+ Counter Strike, Apex Legends, PUBG$/)
+  assert.match(text[heading + 2], /^\. Played: \.+ Counter Strike, Apex Legends, PUBG, World of Warcraft$/)
   assert.match(text[heading + 3], /^\. Favorite: \.+ FFVII, Dark Souls$/)
   assert.ok(heading < text.findIndex(line => line.startsWith('- Contact ')))
 })
@@ -189,7 +189,7 @@ test('the card shows site metrics next to GitHub stats', () => {
   const text = cardText(buildInfoLines(STATS, utc(2026, 11, 10)))
   assert.ok(text.some(line => /Stars: \.+ 18,155$/.test(line)))
   assert.ok(text.some(line => /npm: \.+ 115M downloads\/mo \| X: \.+ 4,157 followers$/.test(line)))
-  assert.ok(text.some(line => /^\. Work\.Running: \.+ microlink\.io \(140M reqs\/mo\), unavatar\.io \(229M reqs\/mo\)$/.test(line)))
+  assert.ok(text.some(line => /^\. Running: \.+ microlink\.io \(140M reqs\/mo\), unavatar\.io \(229M reqs\/mo\)$/.test(line)))
   assert.ok(!text.some(line => line.includes('Requests.')))
 })
 
@@ -211,7 +211,7 @@ test('the card drops X followers and request counts the site has no number for',
   const text = cardText(lines)
   assert.ok(text.some(line => /^\. npm: \.+ 115M downloads\/mo$/.test(line)))
   assert.ok(!text.some(line => line.includes('followers') && line.includes('X:')))
-  assert.ok(text.some(line => /^\. Work\.Running: \.+ microlink\.io \(140M reqs\/mo\), unavatar\.io$/.test(line)))
+  assert.ok(text.some(line => /^\. Running: \.+ microlink\.io \(140M reqs\/mo\), unavatar\.io$/.test(line)))
   for (const line of lines.filter(line => line.length > 1)) assert.equal(lineLength(line), INFO_WIDTH)
 })
 
